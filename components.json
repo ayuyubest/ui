@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "_buildId": "id_MC81OmFIVnBZMlhubExEbmpvazZaRTFFYkE9PTo3ZDA0YjQxMQ==",
+  "style": "default",
+  "_deployId": "id_MS81OmFIVnBZMlhubExEbmpvazZaRTFFYkE9PTo3ZDA0YjQxMQ==",
+  "rsc": true,
+  "_releaseId": "id_Mi81OmFIVnBZMlhubExEbmpvazZaRTFFYkE9PTo3ZDA0YjQxMQ==",
+  "tsx": true,
+  "_versionId": "id_My81OmFIVnBZMlhubExEbmpvazZaRTFFYkE9PTo3ZDA0YjQxMQ==",
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/app/globals.css",
+    "baseColor": "slate",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "_buildHash": "NC81OmFIVnBZMlhubExEbmpvazZaRTFFYkE9PTo3ZDA0YjQxMQ==",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  }
+}
