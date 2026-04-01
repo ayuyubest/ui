@@ -45,6 +45,7 @@ import { FilesPopover } from "@/app/components/TasksFilesSidebar";
 import { useFileUpload } from "@/app/hooks/useFileUpload";
 import { ContentBlocksPreview } from "@/app/components/ContentBlocksPreview";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 
 interface ChatInterfaceProps {
   assistant: Assistant | null;
@@ -83,6 +84,7 @@ export const ChatInterface = React.memo<ChatInterfaceProps>(({ assistant }) => {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const [input, setInput] = useState("");
+  const [enablePdfMultimodal, setEnablePdfMultimodal] = useState(false);
   const { scrollRef, contentRef } = useStickToBottom();
   const {
     contentBlocks,
@@ -124,11 +126,11 @@ export const ChatInterface = React.memo<ChatInterfaceProps>(({ assistant }) => {
         submitDisabled
       )
         return;
-      sendMessage(messageText, contentBlocks);
+      sendMessage(messageText, contentBlocks, enablePdfMultimodal);
       setInput("");
       resetBlocks();
     },
-    [input, contentBlocks, isLoading, sendMessage, submitDisabled]
+    [input, contentBlocks, isLoading, sendMessage, submitDisabled, enablePdfMultimodal]
   );
 
   const handleKeyDown = useCallback(
@@ -553,7 +555,7 @@ export const ChatInterface = React.memo<ChatInterfaceProps>(({ assistant }) => {
               rows={1}
             />
             <div className="flex justify-between gap-2 p-3">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
                 <Label
                   htmlFor="file-input"
                   className="flex cursor-pointer items-center gap-2 text-muted-foreground hover:text-primary"
@@ -569,6 +571,19 @@ export const ChatInterface = React.memo<ChatInterfaceProps>(({ assistant }) => {
                   accept="image/jpeg,image/png,image/gif,image/webp,application/pdf"
                   className="hidden"
                 />
+                <div className="flex items-center gap-2">
+                  <Switch
+                    id="pdf-multimodal"
+                    checked={enablePdfMultimodal}
+                    onCheckedChange={setEnablePdfMultimodal}
+                  />
+                  <Label
+                    htmlFor="pdf-multimodal"
+                    className="text-sm text-muted-foreground cursor-pointer"
+                  >
+                    开启多模态
+                  </Label>
+                </div>
               </div>
               <div className="flex justify-end gap-2">
                 <Button

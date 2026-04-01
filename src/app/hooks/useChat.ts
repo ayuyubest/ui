@@ -69,7 +69,8 @@ export function useChat({
   const sendMessage = useCallback(
     (
       content: string,
-      contentBlocks?: ContentBlock.Multimodal.Data[]
+      contentBlocks?: ContentBlock.Multimodal.Data[],
+      enablePdfMultimodal?: boolean
     ) => {
       // Split blocks: images go into content array as image_url format (OpenAI-compatible),
       // PDFs go into additional_kwargs.attachments (backend parses them)
@@ -99,7 +100,12 @@ export function useChat({
         type: "human",
         content: messageContent,
         ...(pdfBlocks.length > 0
-          ? { additional_kwargs: { attachments: pdfBlocks } }
+          ? {
+              additional_kwargs: {
+                attachments: pdfBlocks,
+                enable_pdf_multimodal: enablePdfMultimodal ?? false
+              }
+            }
           : {}),
       };
       stream.submit(
